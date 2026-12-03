@@ -1,7 +1,7 @@
 #### Lectura de datos y filtrado ------------------------
 #Cargar librerías:
 rm(list = ls()) 
-setwd("C:/investigaciones/a2026/rqi")
+#cargar directorio de trabajo---> setwd("directorio de trabajo")
 # 1. Corpus
 ### ----- Paso 1.- Extracción de la información--------------
 library(readr)
@@ -373,7 +373,8 @@ resultados <- lapply(tweet, function(x){
   cat("Procesando:", x, "\n")
   clasificar_tweet(x, modelo = "gemma3")
 })
-
+# Nota: los otros dos modelos tienen la denominación dada por 
+# Ollama: "llama3.1" y "phi4-mini" 
 df <- bind_rows(resultados)
 sal<-data.frame(datos,df)
 final <- Sys.time() # final del proceso
